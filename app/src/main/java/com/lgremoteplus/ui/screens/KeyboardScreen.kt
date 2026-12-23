@@ -19,11 +19,11 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Backspace
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.Backspace
+import androidx.compose.material.icons.automirrored.rounded.KeyboardReturn
+import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.Keyboard
-import androidx.compose.material.icons.rounded.KeyboardReturn
-import androidx.compose.material.icons.rounded.Send
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -95,7 +95,7 @@ fun KeyboardScreen(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = onBack) {
-                    Icon(Icons.Rounded.ArrowBack, contentDescription = "Back", tint = TextPrimary)
+                    Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Back", tint = TextPrimary)
                 }
                 Text("TV Keyboard", style = MaterialTheme.typography.headlineMedium)
             }
@@ -203,7 +203,7 @@ fun KeyboardScreen(
                 shape = RoundedCornerShape(14.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = AccentCrimson)
             ) {
-                Icon(Icons.Rounded.Send, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(Icons.AutoMirrored.Rounded.Send, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
                 Text("Send Text")
             }
@@ -231,7 +231,7 @@ fun KeyboardScreen(
                 ) {
                     RemotePillButton(
                         label = "Backspace",
-                        icon = Icons.Rounded.Backspace,
+                        icon = Icons.AutoMirrored.Rounded.Backspace,
                         hapticsEnabled = hapticsEnabled,
                         onClick = { onBackspace(1) },
                         enabled = isConnected,
@@ -239,7 +239,7 @@ fun KeyboardScreen(
                     )
                     RemotePillButton(
                         label = "Enter",
-                        icon = Icons.Rounded.KeyboardReturn,
+                        icon = Icons.AutoMirrored.Rounded.KeyboardReturn,
                         hapticsEnabled = hapticsEnabled,
                         onClick = onEnter,
                         enabled = isConnected,

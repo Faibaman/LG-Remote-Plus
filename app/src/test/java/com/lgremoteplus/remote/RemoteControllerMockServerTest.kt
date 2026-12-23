@@ -5,8 +5,9 @@ import com.lgremoteplus.data.AppLaunchResult
 import com.lgremoteplus.data.TvApp
 import com.lgremoteplus.network.PointerInputSocket
 import com.lgremoteplus.network.SsapWebSocketClient
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import okhttp3.Response
@@ -65,7 +66,7 @@ class RemoteControllerMockServerTest {
     }
 
     @Test
-    fun sendCommandsAndLaunchApp_againstMockSsapWebSocketServer() = runTest {
+    fun sendCommandsAndLaunchApp_againstMockSsapWebSocketServer() = runBlocking {
         server.enqueue(
             MockResponse().withWebSocketUpgrade(object : WebSocketListener() {
                 override fun onMessage(webSocket: WebSocket, text: String) {
@@ -89,11 +90,10 @@ class RemoteControllerMockServerTest {
         )
 
         wsClient.connect(host = server.hostName, scheme = "ws", port = server.port)
-        repeat(20) {
-            if (wsClient.isOpen.value) return@repeat
-            delay(50)
+        val opened = withTimeout(5000) {
+            wsClient.isOpen.first { it }
         }
-        assertTrue("Expected mock WebSocket to open", wsClient.isOpen.value)
+        assertTrue("Expected mock WebSocket to open", opened)
 
         val volUp = controller.volumeUp()
         assertTrue(volUp.isSuccess)

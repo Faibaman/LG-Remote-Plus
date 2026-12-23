@@ -17,11 +17,14 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.Input
+import androidx.compose.material.icons.automirrored.rounded.VolumeDown
+import androidx.compose.material.icons.automirrored.rounded.VolumeOff
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.FastForward
 import androidx.compose.material.icons.rounded.FastRewind
 import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.Input
 import androidx.compose.material.icons.rounded.Keyboard
 import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material.icons.rounded.Pause
@@ -29,9 +32,6 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.PowerSettingsNew
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.VolumeDown
-import androidx.compose.material.icons.rounded.VolumeOff
-import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -197,7 +197,7 @@ fun RemoteScreen(
             )
 
             RemoteCircleButton(
-                icon = Icons.Rounded.Input,
+                icon = Icons.AutoMirrored.Rounded.Input,
                 contentDescription = "Select TV input",
                 hapticsEnabled = hapticsEnabled,
                 onClick = {
@@ -228,7 +228,7 @@ fun RemoteScreen(
         ) {
             RemotePillButton(
                 label = "Back",
-                icon = Icons.Rounded.ArrowBack,
+                icon = Icons.AutoMirrored.Rounded.ArrowBack,
                 hapticsEnabled = hapticsEnabled,
                 onClick = { onNavButton(RemoteCommands.BTN_BACK) },
                 enabled = isConnected,
@@ -264,7 +264,7 @@ fun RemoteScreen(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 RemoteCircleButton(
-                    icon = Icons.Rounded.VolumeDown,
+                    icon = Icons.AutoMirrored.Rounded.VolumeDown,
                     contentDescription = stringResource(R.string.cd_volume_down),
                     hapticsEnabled = hapticsEnabled,
                     onClick = onVolumeDown,
@@ -283,7 +283,7 @@ fun RemoteScreen(
                     Spacer(modifier = Modifier.height(6.dp))
                     RemotePillButton(
                         label = if (volumeState.muted) "Unmute" else "Mute",
-                        icon = Icons.Rounded.VolumeOff,
+                        icon = Icons.AutoMirrored.Rounded.VolumeOff,
                         hapticsEnabled = hapticsEnabled,
                         onClick = onToggleMute,
                         containerColor = if (volumeState.muted) AccentCrimsonSoft else SurfaceControl,
@@ -292,7 +292,7 @@ fun RemoteScreen(
                     )
                 }
                 RemoteCircleButton(
-                    icon = Icons.Rounded.VolumeUp,
+                    icon = Icons.AutoMirrored.Rounded.VolumeUp,
                     contentDescription = stringResource(R.string.cd_volume_up),
                     hapticsEnabled = hapticsEnabled,
                     onClick = onVolumeUp,
