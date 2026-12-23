@@ -1,0 +1,48 @@
+name: TV Compatibility Report
+description: Share real-world testing results for your LG Smart TV model.
+labels: ["compatibility"]
+body:
+  - type: input
+    id: tv-model
+    attributes:
+      label: LG TV model
+      placeholder: "e.g., OLED65C3PUA"
+    validations:
+      required: true
+  - type: input
+    id: webos-version
+    attributes:
+      label: webOS / Firmware version
+      placeholder: "e.g., webOS 23 / 03.30.71"
+    validations:
+      required: true
+  - type: dropdown
+    id: protocol
+    attributes:
+      label: Working connection protocol
+      options:
+        - WSS 3001 (encrypted)
+        - WS 3000 (plain)
+        - Both
+        - Neither (failed to connect)
+    validations:
+      required: true
+  - type: checkboxes
+    id: features
+    attributes:
+      label: Working features
+      options:
+        - label: Automatic SSDP/mDNS discovery
+        - label: Pairing prompt & reconnect
+        - label: D-pad / OK / Back / Home / Menu (Pointer socket)
+        - label: Volume & Mute
+        - label: Power Off
+        - label: Wake-on-LAN Power On
+        - label: Playback controls
+        - label: Input switching
+        - label: Keyboard text input
+        - label: App launcher
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional notes

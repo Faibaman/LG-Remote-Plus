@@ -1,0 +1,16 @@
+name: Feature Request
+description: Suggest a new feature or improvement for LG Remote+.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature description
+      description: What would you like LG Remote+ to support?
+    validations:
+      required: true
+  - type: textarea
+    id: protocol
+    attributes:
+      label: Known LG webOS SSAP command / API (optional)
+      description: If applicable, link or name the supported webOS URI or protocol detail.

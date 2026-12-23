@@ -1,0 +1,37 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in LG Remote+.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open LG Remote+
+        2. Tap ...
+        3. See error
+    validations:
+      required: true
+  - type: input
+    id: android-version
+    attributes:
+      label: Android version & phone model
+      placeholder: "e.g., Android 15, Pixel 8"
+  - type: input
+    id: tv-model
+    attributes:
+      label: LG TV model & webOS version
+      placeholder: "e.g., OLED55C2, webOS 23"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized diagnostics log (optional)
+      description: Ensure no private keys or tokens are pasted.
+      render: text

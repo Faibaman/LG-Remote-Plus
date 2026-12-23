@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">LG Remote+</string>
+    <string name="cd_power_off">Power off TV</string>
+    <string name="cd_power_on">Wake TV via Wake-on-LAN</string>
+    <string name="cd_volume_up">Volume up</string>
+    <string name="cd_volume_down">Volume down</string>
+    <string name="cd_mute">Toggle mute</string>
+    <string name="cd_nav_up">Navigate up</string>
+    <string name="cd_nav_down">Navigate down</string>
+    <string name="cd_nav_left">Navigate left</string>
+    <string name="cd_nav_right">Navigate right</string>
+    <string name="cd_nav_ok">Select or OK</string>
+    <string name="cd_back">Back</string>
+    <string name="cd_home">Home</string>
+    <string name="cd_menu">Menu</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Local LG webOS TVs communicate over LAN WebSockets:
+    - wss://<tv-ip>:3001 (preferred, self-signed cert verified via TOFU SHA-256 fingerprint)
+    - ws://<tv-ip>:3000  (fallback for older webOS firmware / plain local LAN)
+    Because Android's network_security_config does not support RFC1918 CIDR wildcards,
+    cleartextTrafficPermitted="true" is required solely for ws:// local TV connections
+    and UPnP SSDP description XML fetches on arbitrary local IPs.
+    No remote cloud servers are contacted by LG Remote+.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
